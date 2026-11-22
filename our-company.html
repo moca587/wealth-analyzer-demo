@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Our company | Wealth Analyzer</title>
-<meta name="description" content="About Private Wealth Intelligence, the Zurich software company behind Wealth Analyzer: what we are and are not, our story, how we are paid and why we build in Switzerland.">
+<meta name="description" content="About Private Wealth Intelligence, the company behind Wealth Analyzer: what we are and are not, our story, how we are paid and why we start in Switzerland.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <style>:root{color-scheme:light !important}</style>
@@ -516,7 +516,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
 <style>
 /* Our company: facts about the company itself, deliberately unique to this page (nothing here repeats
    the home page, the industry pages or Our values). Profile card hero, what we are and are not,
-   mission and vision, how we got here, how we are paid, why Zurich, and what to talk to us about. */
+   mission and vision, how we got here, how we are paid, why Switzerland first, and what to talk to us about. */
 .co-hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px);
   background:radial-gradient(1100px 600px at 90% -10%,rgba(46,134,245,.17),transparent 60%),
              radial-gradient(700px 420px at 0% 10%,rgba(94,160,236,.10),transparent 55%),linear-gradient(180deg,var(--bg-2),var(--bg) 75%)}
@@ -624,11 +624,44 @@ a.aud:hover .more svg{transform:translateX(3px)}
 }
 </style>
 
+<style>
+#waConsent{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:520px;background:#0B1F3A;color:#F4F6FA;
+  border-radius:16px;padding:16px 18px;box-shadow:0 18px 48px rgba(11,31,58,.35);font-size:.92rem;line-height:1.5;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+#waConsent p{margin:0;flex:1 1 260px;color:#F4F6FA}
+#waConsent a{color:#8FBEF5}
+#waConsent .wac-b{display:flex;gap:10px}
+#waConsent button{font:inherit;font-size:.88rem;font-weight:600;border-radius:999px;padding:.5em 1.15em;cursor:pointer;
+  background:#F4F6FA;color:#0B1F3A;border:1px solid #F4F6FA}
+#waConsent button:focus-visible{outline:2px solid #8FBEF5;outline-offset:2px}
+@media (max-width:560px){#waConsent{left:12px;right:12px;bottom:12px;max-width:none}}
+</style>
 <script>
 (function(){
-  try{if(localStorage.getItem('wa-analytics')==='off')return;}catch(e){}
-  if(navigator.globalPrivacyControl===true)return;
-  (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  var K='wa-analytics',c=null;
+  try{c=localStorage.getItem(K);}catch(e){}
+  if(c==='off'||navigator.globalPrivacyControl===true)return;
+  function load(){
+    if(window.ldfdr)return;
+    (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  }
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var ask=tz!=='Europe/Zurich'&&/^(Europe\/|Asia\/(Nicosia|Famagusta)$|Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe)$|Arctic\/)/.test(tz);
+  if(!ask||c==='on'){load();return;}
+  function bar(){
+    if(document.getElementById('waConsent'))return;
+    var d=document.createElement('div');d.id='waConsent';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics choice');
+    d.innerHTML='<p>May we see which company you are visiting from? We use Dealfront analytics, which sets a cookie. <a href="privacy.html">Privacy notice</a></p><div class="wac-b"><button type="button" data-v="on">Allow</button><button type="button" data-v="off">No thanks</button></div>';
+    d.addEventListener('click',function(e){
+      var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+      try{localStorage.setItem(K,v);}catch(x){}
+      if(d.parentNode)d.parentNode.removeChild(d);
+      if(v==='on')load();
+      try{document.dispatchEvent(new Event('wa-analytics'));}catch(x){}
+    });
+    document.body.appendChild(d);
+  }
+  if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>
 </head>
@@ -697,14 +730,14 @@ a.aud:hover .more svg{transform:translateX(3px)}
         </div>
       </div>
       <aside class="co-profile" aria-label="Company profile">
-        <div class="co-ph"><span>Company profile</span><svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg></div>
+        <div class="co-ph"><span>Company profile</span></div>
         <dl>
           <div><dt>Company</dt><dd>Private Wealth Intelligence</dd></div>
-          <div><dt>Headquarters</dt><dd>Zurich</dd></div>
+          <div><dt>Structure</dt><dd>US holding company in formation, Swiss company to follow</dd></div>
           <div><dt>Our product</dt><dd>Wealth Analyzer</dd></div>
           <div><dt>Business model</dt><dd>Software licences only</dd></div>
-          <div><dt>Ownership</dt><dd>Independent and privately held</dd></div>
-          <div><dt>Home market</dt><dd>Switzerland</dd></div>
+          <div><dt>Ownership</dt><dd>Independent, owned by its founders</dd></div>
+          <div><dt>First market</dt><dd>Switzerland</dd></div>
         </dl>
       </aside>
     </div>
@@ -773,7 +806,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <ol class="co-tl">
         <li><p class="k">The beginning</p><h3>It started in the browser.</h3><p>The first Wealth Analyzer ran entirely inside an adviser's web browser: no server, no account, and nothing stored anywhere but the adviser's own machine. It proved that serious planning did not need a heavy system around it.</p></li>
         <li><p class="k">The rebuild</p><h3>Then firms needed more.</h3><p>A firm needs more than one person's tool: shared plans, permissions and checks on every record that is saved. So we rebuilt Wealth Analyzer as a platform for whole firms, and re-engineered the planning engine instead of copying it across.</p></li>
-        <li><p class="k">Today</p><h3>Live, and in conversation.</h3><p>The platform is live, and we are in conversation with private banks, wealth managers and family offices, in Switzerland first and beyond it.</p></li>
+        <li><p class="k">Today</p><h3>Live, and ready to show.</h3><p>The platform is live and runs on a firm's own numbers. We are now starting our first conversations with private banks, wealth managers and family offices.</p></li>
       </ol>
     </div>
   </section>
@@ -793,18 +826,18 @@ a.aud:hover .more svg{transform:translateX(3px)}
     </div>
   </section>
 
-  <section class="co-zh" id="zurich">
+  <section class="co-zh" id="switzerland">
     <div class="wrap">
       <div class="txt">
-        <p class="eyebrow">Why Zurich</p>
-        <h2>We build in one of the most demanding markets for wealth advice.</h2>
+        <p class="eyebrow">Why Switzerland first</p>
+        <h2>We started with one of the most demanding markets for wealth advice.</h2>
         <p>Switzerland asks a great deal of planning software. Building for it from the first day forced the hard problems into the open early, before they could reach a client.</p>
         <p class="close">Software that is right here is ready for most places.</p>
       </div>
       <div class="co-facts">
         <div><div class="big">26</div><div><b>Cantons, every one with a tax law of its own</b><span>Layered on top of federal tax, with rates set again at municipal level.</span></div></div>
         <div><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a13 13 0 0 1 0 16a13 13 0 0 1 0-16"/></svg></div><div><b>A global centre for cross-border wealth</b><span>Switzerland is one of the largest places in the world where wealth from abroad is managed.</span></div></div>
-        <div><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div><div><b>Clients who notice everything</b><span>Families here compare advice line by line, so every figure has to hold up.</span></div></div>
+        <div><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div><div><b>Clients who notice everything</b><span>Swiss families compare advice line by line, so every figure has to hold up.</span></div></div>
       </div>
     </div>
   </section>
@@ -862,7 +895,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="foot-brand">
         <span class="wa-logo">Wealth<span>Analyzer</span></span>
       </div>
-      <div class="foot-meta" style="margin-top:12px">Zurich, Switzerland <svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg></div>
+      <div class="foot-meta" style="margin-top:12px">Planning software for private banks, wealth managers and family offices.</div>
     </div>
     <div class="foot-meta">
       <a href="index.html#platform">Platform</a><br>
@@ -887,7 +920,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>
     </div>
   </div>
-  <div class="wrap copyline">Wealth Analyzer is owned by Private Wealth Intelligence, Zurich, Switzerland. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
+  <div class="wrap copyline">Wealth Analyzer is built by Private Wealth Intelligence, a company in formation. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
 </footer>
 
 <script>

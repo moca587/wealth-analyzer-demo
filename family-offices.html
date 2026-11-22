@@ -672,11 +672,44 @@ a.aud:hover .more svg{transform:translateX(3px)}
 }
 </style>
 
+<style>
+#waConsent{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:520px;background:#0B1F3A;color:#F4F6FA;
+  border-radius:16px;padding:16px 18px;box-shadow:0 18px 48px rgba(11,31,58,.35);font-size:.92rem;line-height:1.5;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+#waConsent p{margin:0;flex:1 1 260px;color:#F4F6FA}
+#waConsent a{color:#8FBEF5}
+#waConsent .wac-b{display:flex;gap:10px}
+#waConsent button{font:inherit;font-size:.88rem;font-weight:600;border-radius:999px;padding:.5em 1.15em;cursor:pointer;
+  background:#F4F6FA;color:#0B1F3A;border:1px solid #F4F6FA}
+#waConsent button:focus-visible{outline:2px solid #8FBEF5;outline-offset:2px}
+@media (max-width:560px){#waConsent{left:12px;right:12px;bottom:12px;max-width:none}}
+</style>
 <script>
 (function(){
-  try{if(localStorage.getItem('wa-analytics')==='off')return;}catch(e){}
-  if(navigator.globalPrivacyControl===true)return;
-  (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  var K='wa-analytics',c=null;
+  try{c=localStorage.getItem(K);}catch(e){}
+  if(c==='off'||navigator.globalPrivacyControl===true)return;
+  function load(){
+    if(window.ldfdr)return;
+    (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  }
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var ask=tz!=='Europe/Zurich'&&/^(Europe\/|Asia\/(Nicosia|Famagusta)$|Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe)$|Arctic\/)/.test(tz);
+  if(!ask||c==='on'){load();return;}
+  function bar(){
+    if(document.getElementById('waConsent'))return;
+    var d=document.createElement('div');d.id='waConsent';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics choice');
+    d.innerHTML='<p>May we see which company you are visiting from? We use Dealfront analytics, which sets a cookie. <a href="privacy.html">Privacy notice</a></p><div class="wac-b"><button type="button" data-v="on">Allow</button><button type="button" data-v="off">No thanks</button></div>';
+    d.addEventListener('click',function(e){
+      var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+      try{localStorage.setItem(K,v);}catch(x){}
+      if(d.parentNode)d.parentNode.removeChild(d);
+      if(v==='on')load();
+      try{document.dispatchEvent(new Event('wa-analytics'));}catch(x){}
+    });
+    document.body.appendChild(d);
+  }
+  if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>
 </head>
@@ -894,7 +927,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p class="eyebrow">Discretion</p>
         <h2>The family's affairs stay with the family, and with you.</h2>
         <div class="fo-dgrid">
-          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Encrypted at rest</b><span>Wherever the plans are kept, they are stored encrypted.</span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Encrypted in transit</b><span>Every connection to the platform is encrypted, from the first sign-in to the last report.</span></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><b>Installed with you</b><span>Install it in-house and we hold no client data at all.</span></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><b>Nothing personal leaves</b><span>Only tickers or ISINs, through a replaceable proxy, and FX rates. No names, amounts or account numbers.</span></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><b>AI on your terms</b><span>Off until you decide to switch it on.</span></div>
@@ -946,7 +979,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="foot-brand">
         <span class="wa-logo">Wealth<span>Analyzer</span></span>
       </div>
-      <div class="foot-meta" style="margin-top:12px">Zurich, Switzerland <svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg></div>
+      <div class="foot-meta" style="margin-top:12px">Planning software for private banks, wealth managers and family offices.</div>
     </div>
     <div class="foot-meta">
       <a href="index.html#platform">Platform</a><br>
@@ -971,7 +1004,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>
     </div>
   </div>
-  <div class="wrap copyline">Wealth Analyzer is owned by Private Wealth Intelligence, Zurich, Switzerland. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
+  <div class="wrap copyline">Wealth Analyzer is built by Private Wealth Intelligence, a company in formation. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
 </footer>
 
 <script>

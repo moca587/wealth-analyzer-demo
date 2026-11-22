@@ -513,11 +513,44 @@ a.aud:hover .more svg{transform:translateX(3px)}
 .pills.plain span{cursor:default}
 </style>
 
+<style>
+#waConsent{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:520px;background:#0B1F3A;color:#F4F6FA;
+  border-radius:16px;padding:16px 18px;box-shadow:0 18px 48px rgba(11,31,58,.35);font-size:.92rem;line-height:1.5;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+#waConsent p{margin:0;flex:1 1 260px;color:#F4F6FA}
+#waConsent a{color:#8FBEF5}
+#waConsent .wac-b{display:flex;gap:10px}
+#waConsent button{font:inherit;font-size:.88rem;font-weight:600;border-radius:999px;padding:.5em 1.15em;cursor:pointer;
+  background:#F4F6FA;color:#0B1F3A;border:1px solid #F4F6FA}
+#waConsent button:focus-visible{outline:2px solid #8FBEF5;outline-offset:2px}
+@media (max-width:560px){#waConsent{left:12px;right:12px;bottom:12px;max-width:none}}
+</style>
 <script>
 (function(){
-  try{if(localStorage.getItem('wa-analytics')==='off')return;}catch(e){}
-  if(navigator.globalPrivacyControl===true)return;
-  (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  var K='wa-analytics',c=null;
+  try{c=localStorage.getItem(K);}catch(e){}
+  if(c==='off'||navigator.globalPrivacyControl===true)return;
+  function load(){
+    if(window.ldfdr)return;
+    (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  }
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var ask=tz!=='Europe/Zurich'&&/^(Europe\/|Asia\/(Nicosia|Famagusta)$|Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe)$|Arctic\/)/.test(tz);
+  if(!ask||c==='on'){load();return;}
+  function bar(){
+    if(document.getElementById('waConsent'))return;
+    var d=document.createElement('div');d.id='waConsent';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics choice');
+    d.innerHTML='<p>May we see which company you are visiting from? We use Dealfront analytics, which sets a cookie. <a href="privacy.html">Privacy notice</a></p><div class="wac-b"><button type="button" data-v="on">Allow</button><button type="button" data-v="off">No thanks</button></div>';
+    d.addEventListener('click',function(e){
+      var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+      try{localStorage.setItem(K,v);}catch(x){}
+      if(d.parentNode)d.parentNode.removeChild(d);
+      if(v==='on')load();
+      try{document.dispatchEvent(new Event('wa-analytics'));}catch(x){}
+    });
+    document.body.appendChild(d);
+  }
+  if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>
 </head>
@@ -584,7 +617,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
           <a class="btn btn-ghost" href="#showcase">See the platform</a>
         </div>
         <div class="hero-trust">
-          <span><svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg>Swiss-built</span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Swiss rules in full depth</span>
           <span><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg>Hosted in your jurisdiction</span>
           <span><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg>Bank-neutral</span>
           <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Nothing executed from the tool</span>
@@ -692,7 +725,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="sec-head">
         <p class="eyebrow">What you get</p>
         <h2>More clients, higher AUM, stronger retention.</h2>
-        <p class="lead">Wealth Analyzer is built to grow your book and protect it - while making your advisers faster, sharper and compliant.</p>
+        <p class="lead">Wealth Analyzer is built to grow your book and protect it, with advisers who work faster, think sharper and keep every recommendation on record.</p>
       </div>
       <div class="result">
         <div class="result-item">
@@ -710,7 +743,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <div class="card plain"><h3>Convert more prospects</h3><p>Prospects who see their own plan in the first meeting sign faster, and for more.</p></div>
         <div class="card plain"><h3>Deepen every relationship</h3><p>Plan for the whole family, across goals and generations, and become the adviser they will not replace.</p></div>
         <div class="card plain"><h3>Improve client retention</h3><p>A plan that includes the next generation keeps assets from walking out at the wealth transfer.</p></div>
-        <div class="card plain"><h3>Stay compliant by default</h3><p>Documented, reproducible, suitability-aligned advice. The adviser approves; nothing is executed.</p></div>
+        <div class="card plain"><h3>Document every recommendation</h3><p>Documented, reproducible, suitability-aligned advice. The adviser approves; nothing is executed.</p></div>
         <div class="card plain"><h3>Look more sophisticated</h3><p>Institutional-grade planning and a report in your brand make every adviser look like your best one.</p></div>
         <div class="card plain"><h3>Give your advisers their time back</h3><p>Statements are read, not re-keyed, so hours move from preparation to the client.</p></div>
       </div>
@@ -725,11 +758,11 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p class="lead">A planning layer that strengthens your advice and your audit trail, and never puts your data or your mandate at risk.</p>
       </div>
       <div class="trust-grid">
-        <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><b>Swiss-built <svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg></b><span>Engineered in Switzerland to institutional standards, with tax and state-pension models across 49 countries - deep wherever your clients live.</span></div>
+        <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><b>Swiss depth, global reach</b><span>Engineered to institutional standards, with Switzerland modelled in full and tax and state-pension models across 49 countries - deep wherever your clients live.</span></div>
         <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg></div><b>Hosted where you need it</b><span>In your own jurisdiction, or installed on-premise, to your data-residency rules.</span></div>
         <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg></div><b>Bank-neutral</b><span>Open architecture, no product push and no conflict. The plan serves the client.</span></div>
         <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><b>Nothing executed</b><span>The adviser approves every plan and proposal; your core system books.</span></div>
-        <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 4l7 3v5c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/></svg></div><b>Ready for your regulator</b><span>Documented, reproducible advice and a full audit trail, built for supervised firms in every market you serve.</span></div>
+        <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 4l7 3v5c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/></svg></div><b>Built for supervised firms</b><span>Documented, reproducible advice and a full audit trail, in every market you serve.</span></div>
         <div class="trust-item"><div class="chip"><svg viewBox="0 0 24 24"><path d="M4 12h6l2-4 2 8 2-4h4"/></svg></div><b>Complement, never replace</b><span>Sits beside your core system and the feeds you already have. Nothing to rip out.</span></div>
       </div>
     </div>
@@ -761,7 +794,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="foot-brand">
         <span class="wa-logo">Wealth<span>Analyzer</span></span>
       </div>
-      <div class="foot-meta" style="margin-top:12px">Zurich, Switzerland <svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg></div>
+      <div class="foot-meta" style="margin-top:12px">Planning software for private banks, wealth managers and family offices.</div>
     </div>
     <div class="foot-meta">
       <a href="#platform">Platform</a><br>
@@ -786,7 +819,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>
     </div>
   </div>
-  <div class="wrap copyline">Wealth Analyzer is owned by Private Wealth Intelligence, Zurich, Switzerland. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
+  <div class="wrap copyline">Wealth Analyzer is built by Private Wealth Intelligence, a company in formation. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
 </footer>
 
 <script>

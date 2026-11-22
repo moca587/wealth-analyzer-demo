@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy | Wealth Analyzer</title>
-<meta name="description" content="How the Wealth Analyzer website handles visitor data: company analytics, how to switch it off, hosting, fonts and your rights.">
+<meta name="description" content="How the Wealth Analyzer website handles visitor data: who is responsible, company analytics and consent, hosting, fonts, data sent abroad and your rights.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <style>:root{color-scheme:light !important}</style>
@@ -529,13 +529,47 @@ a.aud:hover .more svg{transform:translateX(3px)}
   border-radius:999px;padding:.5em 1.1em;cursor:pointer}
 .pv-switch button:hover{background:#DCEAFD}
 .pv-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv-switch button[hidden]{display:none}
 </style>
 
+<style>
+#waConsent{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:520px;background:#0B1F3A;color:#F4F6FA;
+  border-radius:16px;padding:16px 18px;box-shadow:0 18px 48px rgba(11,31,58,.35);font-size:.92rem;line-height:1.5;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+#waConsent p{margin:0;flex:1 1 260px;color:#F4F6FA}
+#waConsent a{color:#8FBEF5}
+#waConsent .wac-b{display:flex;gap:10px}
+#waConsent button{font:inherit;font-size:.88rem;font-weight:600;border-radius:999px;padding:.5em 1.15em;cursor:pointer;
+  background:#F4F6FA;color:#0B1F3A;border:1px solid #F4F6FA}
+#waConsent button:focus-visible{outline:2px solid #8FBEF5;outline-offset:2px}
+@media (max-width:560px){#waConsent{left:12px;right:12px;bottom:12px;max-width:none}}
+</style>
 <script>
 (function(){
-  try{if(localStorage.getItem('wa-analytics')==='off')return;}catch(e){}
-  if(navigator.globalPrivacyControl===true)return;
-  (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  var K='wa-analytics',c=null;
+  try{c=localStorage.getItem(K);}catch(e){}
+  if(c==='off'||navigator.globalPrivacyControl===true)return;
+  function load(){
+    if(window.ldfdr)return;
+    (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ var fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); } ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('JMvZ8gv5qm5a2pOd');
+  }
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var ask=tz!=='Europe/Zurich'&&/^(Europe\/|Asia\/(Nicosia|Famagusta)$|Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe)$|Arctic\/)/.test(tz);
+  if(!ask||c==='on'){load();return;}
+  function bar(){
+    if(document.getElementById('waConsent'))return;
+    var d=document.createElement('div');d.id='waConsent';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics choice');
+    d.innerHTML='<p>May we see which company you are visiting from? We use Dealfront analytics, which sets a cookie. <a href="privacy.html">Privacy notice</a></p><div class="wac-b"><button type="button" data-v="on">Allow</button><button type="button" data-v="off">No thanks</button></div>';
+    d.addEventListener('click',function(e){
+      var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+      try{localStorage.setItem(K,v);}catch(x){}
+      if(d.parentNode)d.parentNode.removeChild(d);
+      if(v==='on')load();
+      try{document.dispatchEvent(new Event('wa-analytics'));}catch(x){}
+    });
+    document.body.appendChild(d);
+  }
+  if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>
 </head>
@@ -596,33 +630,42 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Privacy</span></nav>
       <p class="eyebrow">Privacy</p>
       <h1>Privacy notice</h1>
-      <p class="lead">What this website records when you visit, why we record it, and how to switch it off. Last updated 16 November 2026.</p>
+      <p class="lead">Who is responsible for this website, what it records when you visit, where that data goes, and how to switch it off. Last updated 22 November 2026.</p>
     </div>
   </section>
   <section class="pv-body">
     <div class="wrap pv-doc">
       <h2>Who is responsible</h2>
-      <p>Private Wealth Intelligence, Zurich, Switzerland, which owns Wealth Analyzer. For any question about your data, write to <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>.</p>
+      <p>Wealth Analyzer is built by Private Wealth Intelligence, a company in formation. It is being set up first in the United States, as the holding company that will own Wealth Analyzer, with a Swiss company to follow. Until the US company is registered, the person responsible for this website and for your data is its founder, Momir Ivetic. For any question about your data, write to <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>.</p>
 
       <h2>What we collect</h2>
       <p>This website has no sign-up and no forms. If you email us, we use your message and address only to reply and to follow up on what you asked.</p>
 
       <h2>Company analytics</h2>
-      <p>To learn which organisations are interested in Wealth Analyzer, we use Dealfront (formerly Leadfeeder), a European analytics provider. When you visit, it records the pages you view and matches your IP address against business databases, so we can see the name of the company whose network you are browsing from. It sets a cookie to recognise a return visit.</p>
+      <p>To learn which organisations are interested in Wealth Analyzer, we use Dealfront (formerly Leadfeeder), run by Dealfront Group GmbH in Germany. When analytics runs, it records the pages you view and matches your IP address against business databases, so we can see the name of the company whose network you are browsing from. It sets a cookie to recognise a return visit.</p>
       <p>We use this to understand interest from firms, not to profile you as a person.</p>
 
-      <h2>Switching analytics off</h2>
-      <p>Analytics does not run at all if your browser sends a Global Privacy Control signal. You can also switch it off for this browser here; it stays off on every page you open next.</p>
+      <h2>Your choice</h2>
+      <p>Analytics never runs if your browser sends a Global Privacy Control signal. If your browser is set to a time zone in Europe outside Switzerland, analytics only runs after you allow it in the notice at the bottom of the page. Elsewhere it runs unless you switch it off. You can change your choice for this browser here at any time; it applies to every page you open next.</p>
       <div class="pv-switch">
         <p id="pvState" role="status">Analytics is on in this browser.</p>
-        <button type="button" id="pvToggle" aria-pressed="false">Turn analytics off</button>
+        <button type="button" id="pvToggle">Turn analytics off</button>
       </div>
 
-      <h2>Hosting and fonts</h2>
-      <p>The website is hosted on GitHub Pages and loads its fonts from Google Fonts. Both receive your IP address when they deliver the page, under their own privacy policies.</p>
+      <h2>Hosting, fonts and email</h2>
+      <p>The website is hosted on GitHub Pages, run by GitHub, Inc., and loads its fonts from Google Fonts, run by Google LLC. Both receive your IP address when they deliver the page, under their own privacy policies. Email sent to us is handled by Google Workspace, also run by Google LLC.</p>
+
+      <h2>Data sent abroad</h2>
+      <p>GitHub and Google are in the United States. Both are certified under the Swiss-U.S. and EU-U.S. Data Privacy Frameworks, which Switzerland and the EU recognise as giving adequate protection to data sent to certified companies. Dealfront keeps its data in the European Union, which Switzerland recognises as giving adequate protection; where it uses a provider outside the EU, it relies on the safeguards in its data processing agreement.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep emails for as long as we are in contact, and longer only where the law requires us to keep business correspondence. Analytics data is kept in Dealfront while we use the service and deleted when we stop.</p>
+
+      <h2>Legal basis</h2>
+      <p>Where the EU General Data Protection Regulation applies, we reply to email on the basis of our legitimate interest in answering you, and we run analytics on your consent where consent is required, and otherwise on our legitimate interest in knowing which firms are interested.</p>
 
       <h2>Your rights</h2>
-      <p>You can ask what data we hold about you, have it corrected or deleted, or object to its use, by writing to <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>. We handle requests under the Swiss Federal Act on Data Protection and, where it applies, the EU General Data Protection Regulation. You can also complain to a data protection authority.</p>
+      <p>You can ask what data we hold about you, have it corrected or deleted, or object to its use, by writing to <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>. Where analytics runs on your consent, you can withdraw it at any time with the switch above. We handle requests under the Swiss Federal Act on Data Protection and, where it applies, the EU General Data Protection Regulation. You can also complain to a data protection authority; in Switzerland, that is the Federal Data Protection and Information Commissioner.</p>
     </div>
   </section>
 
@@ -652,7 +695,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="foot-brand">
         <span class="wa-logo">Wealth<span>Analyzer</span></span>
       </div>
-      <div class="foot-meta" style="margin-top:12px">Zurich, Switzerland <svg class="chflag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#D52B1E"/><rect x="13" y="6.5" width="6" height="19" fill="#fff"/><rect x="6.5" y="13" width="19" height="6" fill="#fff"/></svg></div>
+      <div class="foot-meta" style="margin-top:12px">Planning software for private banks, wealth managers and family offices.</div>
     </div>
     <div class="foot-meta">
       <a href="index.html#platform">Platform</a><br>
@@ -677,7 +720,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <a href="mailto:contact@privatewealthintelligence.ch">contact@privatewealthintelligence.ch</a>
     </div>
   </div>
-  <div class="wrap copyline">Wealth Analyzer is owned by Private Wealth Intelligence, Zurich, Switzerland. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
+  <div class="wrap copyline">Wealth Analyzer is built by Private Wealth Intelligence, a company in formation. &copy; 2026. All rights reserved. <a href="privacy.html">Privacy</a></div>
 </footer>
 
 <script>
@@ -789,21 +832,24 @@ a.aud:hover .more svg{transform:translateX(3px)}
 <script>
 (function(){
   var b=document.getElementById('pvToggle'),s=document.getElementById('pvState');if(!b||!s)return;
-  function isOff(){try{return localStorage.getItem('wa-analytics')==='off';}catch(e){return false;}}
-  function signal(){return navigator.globalPrivacyControl===true;}
+  var K='wa-analytics';
+  function get(){try{return localStorage.getItem(K);}catch(e){return null;}}
+  function asks(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return tz!=='Europe/Zurich'&&/^(Europe\/|Asia\/(Nicosia|Famagusta)$|Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe)$|Arctic\/)/.test(tz);}
+  function isOn(){var c=get();if(c==='off')return false;if(c==='on')return true;return !asks();}
   function show(){
-    if(signal()){s.textContent='Analytics is off: your browser asks websites not to track you.';b.hidden=true;return;}
-    var off=isOff();
-    s.textContent=off?'Analytics is off in this browser.':'Analytics is on in this browser.';
-    b.textContent=off?'Turn analytics back on':'Turn analytics off';
-    b.setAttribute('aria-pressed',off?'true':'false');
+    if(navigator.globalPrivacyControl===true){s.textContent='Analytics is off: your browser asks websites not to track you.';b.hidden=true;return;}
+    var on=isOn();
+    s.textContent=on?'Analytics is on in this browser.':(get()==='off'?'Analytics is off in this browser.':'Analytics is off until you allow it.');
+    b.textContent=on?'Turn analytics off':'Allow analytics';
   }
   b.addEventListener('click',function(){
-    var off=!isOff();
-    try{if(off)localStorage.setItem('wa-analytics','off');else localStorage.removeItem('wa-analytics');}catch(e){}
-    if(off){var h=location.hostname.replace(/^www\./,'');['','; domain='+h,'; domain=.'+h].forEach(function(d){document.cookie='_lfa=; Max-Age=0; path=/'+d;});}
+    var on=!isOn();
+    try{localStorage.setItem(K,on?'on':'off');}catch(e){}
+    if(!on){var h=location.hostname.replace(/^www\./,'');['','; domain='+h,'; domain=.'+h].forEach(function(d){document.cookie='_lfa=; Max-Age=0; path=/'+d;});}
+    var bar=document.getElementById('waConsent');if(bar&&bar.parentNode)bar.parentNode.removeChild(bar);
     show();
   });
+  document.addEventListener('wa-analytics',show);
   show();
 })();
 </script>
