@@ -581,6 +581,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
 .vl-box li svg{width:18px;height:18px;margin-top:2px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .vl-box.yes li svg{stroke:var(--accent)}
 .vl-box.no li svg{stroke:#B42318;opacity:.8}
+.vl-box li a{text-underline-offset:3px}
 .vl-box.no li{color:var(--ink-soft)}
 
 .vl-wins{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--on-navy);position:relative;overflow:hidden}
@@ -773,7 +774,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p class="lead">Each one is enforced by how the platform is built, not by a policy someone has to remember.</p>
       </div>
       <div class="tc-pts">
-        <article class="card"><span class="n" aria-hidden="true">01</span><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3l7.5 3.2v5.3c0 4.4-3 7.6-7.5 9.2-4.5-1.6-7.5-4.8-7.5-9.2V6.2z"/><path d="M12 8.5v7M8.5 12h7" stroke-width="2.4"/></svg></div><h3>Where your data lives</h3><p>Our hosted service runs in Switzerland. Or we install Wealth Analyzer inside your own systems, where your data never leaves your estate.</p></article>
+        <article class="card"><span class="n" aria-hidden="true">01</span><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3l7.5 3.2v5.3c0 4.4-3 7.6-7.5 9.2-4.5-1.6-7.5-4.8-7.5-9.2V6.2z"/><path d="M12 8.5v7M8.5 12h7" stroke-width="2.4"/></svg></div><h3>Where your data lives</h3><p>Our hosted service runs in Switzerland, on Infomaniak's cloud in Geneva. Or we install Wealth Analyzer inside your own systems, where your data never leaves your estate.</p></article>
         <article class="card"><span class="n" aria-hidden="true">02</span><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="8.5" cy="12" r="4.5"/><path d="M13 12h8M18 12v3M21 12v2.2"/></svg></div><h3>Who can see it</h3><p>Advisers sign in through your own identity provider. Each firm's records are walled off by the database itself, not only by the screens.</p></article>
         <article class="card"><span class="n" aria-hidden="true">03</span><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M17.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div><h3>AI only when you choose</h3><p>AI features are off until your firm turns them on. An adviser approves every suggestion, and we never train AI models on your clients' data.</p></article>
         <article class="card"><span class="n" aria-hidden="true">04</span><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15l1.8 1.8 3.4-3.6"/></svg></div><h3>A record you can audit</h3><p>Every change to a client's plan is recorded: who made it, when, and what it was before. The database refuses to change or delete that record.</p></article>
@@ -799,6 +800,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p>Every feature is designed to touch as little data as it can, and to refuse to work rather than work unsafely when something it needs is missing.</p>
         <div class="vl-lists">
           <div class="vl-box yes"><h3>How it works</h3><ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Infomaniak, our hosting provider, is <a href="https://www.infomaniak.com/en/certifications" target="_blank" rel="noopener">certified to ISO/IEC 27001:2022</a> (SGS, valid to March 2027). The certificate covers Infomaniak, not Wealth Analyzer itself.</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Every connection to the platform is encrypted in transit.</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Credentials for custodian and CRM feeds are encrypted with a key kept apart from the database. Without that key, the platform refuses to store them.</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>A stored credential is never sent back to a browser, not even to the person who entered it.</span></li>
@@ -837,7 +839,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       </div>
       <div class="tc-faq">
         <details><summary>What does Wealth Analyzer do?</summary><p>It is a planning platform for private banks, wealth managers and family offices. It reads a client's statements, builds a plan for the whole household, tests it against 1,000 market paths, drafts an investment proposal and produces a report in your brand.</p></details>
-        <details><summary>Where is our clients' data stored?</summary><p>Either on our hosted service in Switzerland, or inside your own systems. An installation in your estate is the application, a standard PostgreSQL database and your own sign-in: nothing else to run, and no data leaves.</p></details>
+        <details><summary>Where is our clients' data stored?</summary><p>Either on our hosted service, which runs on Infomaniak's cloud in Geneva, Switzerland, or inside your own systems. An installation in your estate is the application, a standard PostgreSQL database and your own sign-in: nothing else to run, and no data leaves.</p></details>
         <details><summary>Do you use AI, and do you train on our data?</summary><p>AI features are off until your firm switches them on. When they are on, they draft and suggest; an adviser reviews, edits or rejects every suggestion. We never use your clients' data to train AI models.</p></details>
         <details><summary>Does it support single sign-on and two-factor login?</summary><p>Yes. Wealth Analyzer signs advisers in through your own identity provider, using OpenID Connect, so your single sign-on, multi-factor rules and leaver process apply. Roles come from your groups, so access ends when your directory says it does.</p></details>
         <details><summary>Can it place trades?</summary><p>No. Wealth Analyzer plans and proposes. An approved proposal can be sent to your own systems to be staged for approval, but nothing is ever executed from the platform.</p></details>
