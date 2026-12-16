@@ -123,12 +123,22 @@ html{scroll-padding-top:var(--hdr-h,82px)}
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.2rem);line-height:1.03;margin-top:1rem}
 .hero .lead{margin-top:1.25rem;max-width:38em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.hero-trust{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:2.2rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:2.2rem}
+.hero-trust span:has(.ti){gap:.42em}
 .hero-trust span{display:inline-flex;align-items:center;gap:.5em;font-size:.88rem;font-weight:500;color:var(--ink-soft)}
 .hero-trust svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:1.8}
 .chflag{width:1.15em;height:1.15em;vertical-align:-0.2em;flex:none;border-radius:2px}
 .chflag rect{stroke:none}
 .hero-trust .chflag{width:18px;height:18px}
+.hero-trust .ti{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+  flex:none;position:relative;overflow:hidden;font-style:normal;background:linear-gradient(145deg,var(--c1),var(--c2));
+  box-shadow:0 4px 10px -4px var(--c2),inset 0 1px 0 rgba(255,255,255,.35)}
+.hero-trust .ti::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.32),rgba(255,255,255,0) 58%)}
+.hero-trust .ti svg{position:relative;width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-trust .ti svg .f{fill:#fff;fill-opacity:.22}
+.hero-trust .ti svg .s{fill:#fff;stroke:none}
+.fx-swiss{--c1:#f26464;--c2:#c81e1e}
 .result{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,38px);margin-top:36px;box-shadow:0 22px 44px -28px rgba(10,30,62,.4)}
 .result-item{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0}
 .result-num{font-family:"DM Serif Display",serif;font-size:clamp(2.6rem,5.5vw,4rem);line-height:1;font-variant-numeric:tabular-nums;flex:none;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -638,10 +648,10 @@ a.aud:hover .more svg{transform:translateX(3px)}
           <a class="btn btn-ghost" href="#showcase">See the platform</a>
         </div>
         <div class="hero-trust">
-          <span><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Swiss rules in full depth</span>
-          <span><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg>Hosted in your jurisdiction</span>
-          <span><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg>Bank-neutral</span>
-          <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Nothing executed from the tool</span>
+          <span><i class="ti fx-swiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3l7.5 3.2v5.3c0 4.4-3 7.6-7.5 9.2-4.5-1.6-7.5-4.8-7.5-9.2V6.2z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></i>Swiss rules in full depth</span>
+          <span><i class="ti fx-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4" y="4" width="16" height="7" rx="2"/><rect class="f" x="4" y="13" width="16" height="7" rx="2"/><circle class="s" cx="8" cy="7.5" r="1.3"/><circle class="s" cx="8" cy="16.5" r="1.3"/><path d="M12 7.5h4M12 16.5h4"/></svg></i>Hosted in your jurisdiction</span>
+          <span><i class="ti fx-pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15.5M7.5 20h9M5 7.5h14"/><path class="f" d="M5 7.5L2.6 13.2a2.4 2.4 0 0 0 4.8 0z"/><path class="f" d="M19 7.5l-2.4 5.7a2.4 2.4 0 0 0 4.8 0z"/><circle class="s" cx="12" cy="4.5" r="1.5"/></svg></i>Bank-neutral</span>
+          <span><i class="ti fx-mc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle class="s" cx="12" cy="15.5" r="1.5"/></svg></i>Nothing executed from the tool</span>
         </div>
       </div>
       <div class="hero-media">
