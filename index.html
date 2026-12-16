@@ -183,6 +183,27 @@ section{padding-block:clamp(64px,9vw,120px)}
 .card h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:1.06rem;margin-top:18px;letter-spacing:-.01em}
 .card p{color:var(--ink-soft);font-size:.92rem;margin-top:8px}
 .card.plain .chip{display:none}
+/* Platform icons: one colour tile per feature, white two-tone glyph */
+.chip.fx{width:50px;height:50px;border-radius:14px;border:0;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,var(--c1),var(--c2));
+  box-shadow:0 10px 20px -10px var(--c2),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12);
+  transition:transform .2s ease,box-shadow .2s ease}
+.chip.fx::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.32),rgba(255,255,255,0) 58%)}
+.chip.fx svg{position:relative;width:28px;height:28px;stroke:#fff;stroke-width:1.7;fill:none}
+.chip.fx svg .f{fill:#fff;fill-opacity:.2}
+.chip.fx svg .b{fill:#fff;fill-opacity:.3;stroke:none}
+.chip.fx svg .s{fill:#fff;stroke:none}
+.card:hover .chip.fx{transform:translateY(-2px) scale(1.05);box-shadow:0 14px 26px -10px var(--c2),inset 0 1px 0 rgba(255,255,255,.35)}
+.fx-plan{--c1:#4f8ff7;--c2:#1d4ed8}
+.fx-mc{--c1:#8b93f8;--c2:#4338ca}
+.fx-pa{--c1:#2cc9b5;--c2:#0f766e}
+.fx-prop{--c1:#34c48b;--c2:#047857}
+.fx-intake{--c1:#3fb6ef;--c2:#0369a1}
+.fx-ai{--c1:#9b6cf6;--c2:#b42fc6}
+.fx-tax{--c1:#f6ad2f;--c2:#c2620a}
+.fx-report{--c1:#f6728a;--c2:#be123c}
+@media (prefers-reduced-motion:reduce){.card:hover .chip.fx{transform:none}}
 @media(max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr}}
 @media(max-width:560px){.grid-4{grid-template-columns:1fr}}
 
@@ -663,14 +684,14 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p class="lead">One place to read the documents, build the plan, stress-test it, and hand the client a report they understand.</p>
       </div>
       <div class="grid-4">
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Financial plan</h3><p>A whole-household plan from any set of statements, with goals, cash flow and net worth over time.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 16c5-1 9-6 16-11"/><path d="M4 18c5 0 9-3 16-7" opacity=".55"/></svg></div><h3>Monte Carlo</h3><p>Thousands of market paths with percentile bands, seeded and reproducible, so every run can be explained.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12V4M12 12l7 3"/></svg></div><h3>Portfolio analysis</h3><p>The current book, x-rayed by asset class, region and currency, with the risks that hide in the detail.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg></div><h3>Investment proposal</h3><p>A drafted proposal and the current portfolio, side by side, ready for the adviser to shape and approve.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h6"/><path d="M15.5 16.5l1.3 1.3 2.2-2.4"/></svg></div><h3>AI document intake</h3><p>Drop in a statement, scan or photo. It is read in seconds - positions, cash and loans, checked against the totals.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></div><h3>AI Portfolio Builder</h3><p>A credible first-draft proposal the adviser reacts to. The AI drafts; a person approves; nothing is executed.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a13 13 0 0 1 0 16a13 13 0 0 1 0-16"/></svg></div><h3>Multi-country tax &amp; pension</h3><p>Tax tables and state-pension models across dozens of countries, so cross-border households plan honestly.</p></div>
-        <div class="card"><div class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12l2 2 2-3 2 3 2-4"/></svg></div><h3>Branded client report</h3><p>A plain-language plan the family actually reads, in your brand, generated in one click.</p></div>
+        <div class="card"><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 17l2.4-2.8 2 1.4L16 12.3"/><circle class="s" cx="16" cy="12.3" r="1.15"/><path d="M9 7.5h2.5" opacity=".7"/></svg></div><h3>Financial plan</h3><p>A whole-household plan from any set of statements, with goals, cash flow and net worth over time.</p></div>
+        <div class="card"><div class="chip fx fx-mc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v16.5h16.5" opacity=".55"/><path class="b" d="M5.5 14.5C10 12 14.5 8 20 4.5V17c-5.5-.6-10-1.4-14.5-2.5z"/><path d="M5.5 14.5C10 12 14.5 8 20 4.5" opacity=".7"/><path d="M5.5 14.5C10 13.6 14.5 13.2 20 17" opacity=".7"/><path d="M5.5 14.5C10.5 12.8 15 11.4 20 10.6" stroke-width="2"/><circle class="s" cx="5.5" cy="14.5" r="1.5"/></svg></div><h3>Monte Carlo</h3><p>Thousands of market paths with percentile bands, seeded and reproducible, so every run can be explained.</p></div>
+        <div class="card"><div class="chip fx fx-pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10.5 5.2a7.6 7.6 0 1 0 8.3 8.3h-8.3z"/><path class="s" d="M13.2 3a7.8 7.8 0 0 1 7.8 7.8h-7.8z"/></svg></div><h3>Portfolio analysis</h3><p>The current book, x-rayed by asset class, region and currency, with the risks that hide in the detail.</p></div>
+        <div class="card"><div class="chip fx fx-prop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17" opacity=".55"/><rect class="f" x="5" y="12.5" width="3.4" height="8" rx=".9"/><rect class="f" x="10.3" y="10" width="3.4" height="10.5" rx=".9"/><rect class="s" x="15.6" y="7" width="3.4" height="13.5" rx=".9"/><path d="M5.5 8.5l4.2-3.2 3 1.8 4.6-3.6"/><path d="M14.6 3.5h2.7v2.7"/></svg></div><h3>Investment proposal</h3><p>A drafted proposal and the current portfolio, side by side, ready for the adviser to shape and approve.</p></div>
+        <div class="card"><div class="chip fx fx-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5V5.5A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3"/><rect class="f" x="8" y="7.5" width="8" height="9" rx="1.2"/><path d="M10.2 10.5h3.6M10.2 13.5h2.4"/><path d="M2.8 12h2.4M18.8 12h2.4" opacity=".7"/></svg></div><h3>AI document intake</h3><p>Drop in a statement, scan or photo. It is read in seconds - positions, cash and loans, checked against the totals.</p></div>
+        <div class="card"><div class="chip fx fx-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10 3.5l1.9 4.6 4.6 1.9-4.6 1.9L10 16.5l-1.9-4.6L3.5 10l4.6-1.9z"/><path class="s" d="M17.5 13.2l.95 2.35 2.35.95-2.35.95-.95 2.35-.95-2.35-2.35-.95 2.35-.95z"/><circle class="s" cx="18" cy="5" r="1.25"/></svg></div><h3>AI Portfolio Builder</h3><p>A credible first-draft proposal the adviser reacts to. The AI drafts; a person approves; nothing is executed.</p></div>
+        <div class="card"><div class="chip fx fx-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/><path d="M3.5 12h17"/><path d="M5.2 7.5h13.6M5.2 16.5h13.6" opacity=".55"/></svg></div><h3>Multi-country tax &amp; pension</h3><p>Tax tables and state-pension models across dozens of countries, so cross-border households plan honestly.</p></div>
+        <div class="card"><div class="chip fx fx-report"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5z"/><path d="M9 7.5h6M9 10.5h4"/><path d="M12.1 17.4l-.8 3.6 2.2-1.1 2.2 1.1-.8-3.6"/><circle class="s" cx="13.5" cy="15.3" r="2.7"/></svg></div><h3>Branded client report</h3><p>A plain-language plan the family actually reads, in your brand, generated in one click.</p></div>
       </div>
     </div>
   </section>
