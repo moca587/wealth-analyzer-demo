@@ -184,6 +184,36 @@ section{padding-block:clamp(64px,9vw,120px)}
 .card h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:1.06rem;margin-top:18px;letter-spacing:-.01em}
 .card p{color:var(--ink-soft);font-size:.92rem;margin-top:8px}
 .card.plain .chip{display:none}
+/* Icon tiles: one colour per feature, white two-tone glyph */
+.chip.fx{width:50px;height:50px;border-radius:14px;border:0;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,var(--c1),var(--c2));
+  box-shadow:0 10px 20px -10px var(--c2),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12);
+  transition:transform .2s ease,box-shadow .2s ease}
+.chip.fx::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.32),rgba(255,255,255,0) 58%)}
+.chip.fx svg{position:relative;width:28px;height:28px;stroke:#fff;stroke-width:1.7;fill:none}
+.chip.fx svg .f{fill:#fff;fill-opacity:.2}
+.chip.fx svg .b{fill:#fff;fill-opacity:.3;stroke:none}
+.chip.fx svg .s{fill:#fff;stroke:none}
+.card:hover .chip.fx{transform:translateY(-2px) scale(1.05);box-shadow:0 14px 26px -10px var(--c2),inset 0 1px 0 rgba(255,255,255,.35)}
+.fx-plan{--c1:#4f8ff7;--c2:#1d4ed8}
+.fx-mc{--c1:#8b93f8;--c2:#4338ca}
+.fx-pa{--c1:#2cc9b5;--c2:#0f766e}
+.fx-prop{--c1:#34c48b;--c2:#047857}
+.fx-intake{--c1:#3fb6ef;--c2:#0369a1}
+.fx-ai{--c1:#9b6cf6;--c2:#b42fc6}
+.fx-tax{--c1:#f6ad2f;--c2:#c2620a}
+.fx-report{--c1:#f6728a;--c2:#be123c}
+.fx-swiss{--c1:#f26464;--c2:#c81e1e}
+@media (prefers-reduced-motion:reduce){.card:hover .chip.fx{transform:none}}
+.am-tile .chip.fx{width:42px;height:42px;border-radius:12px;display:flex;margin:0}
+.am-tile .chip.fx svg{width:22px;height:22px}
+.am-step .k.fx{background:linear-gradient(145deg,var(--c1),var(--c2));border:0}
+.am-step .k.fx svg{width:28px;height:28px;stroke:#fff}
+.fo-dgrid .chip.fx{width:38px;height:38px;border-radius:11px;display:flex;margin:0}
+.fo-dgrid .chip.fx svg{width:20px;height:20px;stroke:#fff}
+.big .chip.fx{width:56px;height:56px;border-radius:16px;margin:0 auto}
+.big .chip.fx svg{width:30px;height:30px;stroke:#fff;margin:0}
 @media(max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr}}
 @media(max-width:560px){.grid-4{grid-template-columns:1fr}}
 
@@ -725,10 +755,10 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="nav-dd" id="navDd">
         <button class="nav-dd-btn current" id="navDdBtn" type="button" aria-expanded="false" aria-controls="navDdMenu">Industries<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="nav-dd-menu" id="navDdMenu">
-          <a class="dd-item" href="private-banking.html"><span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7z"/></svg></span><span><b>Private banking</b><small>Every adviser planning like your best one</small></span></a>
-          <a class="dd-item" href="asset-management.html"><span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12V4M12 12l7 3"/></svg></span><span><b>Asset management</b><small>Your strategies, inside the client's plan</small></span></a>
-          <a class="dd-item" href="wealth-management.html"><span class="chip"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M14.5 20c0-2.2 1.3-3.6 3.2-3.6S21 17.8 21 20"/></svg></span><span><b>Wealth management</b><small>Bank-grade planning for independent firms</small></span></a>
-          <a class="dd-item" href="family-offices.html" aria-current="page"><span class="chip"><svg viewBox="0 0 24 24"><path d="M4 20V8l5-3 5 3v12"/><path d="M14 20v-7l6-3v10"/></svg></span><span><b>Family office</b><small>The whole family's wealth, in one picture</small></span></a>
+          <a class="dd-item" href="private-banking.html"><span class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3.5 9.5L12 4l8.5 5.5z"/><path d="M5.8 11v6.5M9.9 11v6.5M14.1 11v6.5M18.2 11v6.5"/><path d="M3.5 20h17"/></svg></span><span><b>Private banking</b><small>Every adviser planning like your best one</small></span></a>
+          <a class="dd-item" href="asset-management.html"><span class="chip fx fx-pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10.5 5.2a7.6 7.6 0 1 0 8.3 8.3h-8.3z"/><path class="s" d="M13.2 3a7.8 7.8 0 0 1 7.8 7.8h-7.8z"/></svg></span><span><b>Asset management</b><small>Your strategies, inside the client's plan</small></span></a>
+          <a class="dd-item" href="wealth-management.html"><span class="chip fx fx-prop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8.5" r="3.2"/><path class="f" d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6z"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.2 14.2c.3-.1.5-.1.8-.1 2.4 0 4 1.9 4 4.4V20h-3"/></svg></span><span><b>Wealth management</b><small>Bank-grade planning for independent firms</small></span></a>
+          <a class="dd-item" href="family-offices.html" aria-current="page"><span class="chip fx fx-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3.5 20V9.5L9 6l5.5 3.5V20z"/><path d="M14.5 20v-7.5l6-3.5V20"/><path d="M2.5 20h19"/><path d="M7.5 20v-4h3v4"/></svg></span><span><b>Family office</b><small>The whole family's wealth, in one picture</small></span></a>
         </div>
       </div>
       <a href="index.html#outcomes">Benefits</a>
@@ -736,8 +766,8 @@ a.aud:hover .more svg{transform:translateX(3px)}
       <div class="nav-dd nav-dd-co">
         <button class="nav-dd-btn" id="navCoBtn" type="button" aria-expanded="false" aria-controls="navCoMenu">Our company<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="nav-dd-menu" id="navCoMenu">
-          <a class="dd-item" href="our-values.html"><span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Our values</b><small>The rules we hold ourselves to</small></span></a>
-          <a class="dd-item" href="our-company.html"><span class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h.01M12 7.5h.01M15 7.5h.01M9 11h.01M12 11h.01M15 11h.01M10 20.5v-4h4v4"/></svg></span><span><b>Our company</b><small>Who we are, how we got here and how we are paid</small></span></a>
+          <a class="dd-item" href="our-values.html"><span class="chip fx fx-mc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="8.5"/><path class="s" d="M16 8l-2.4 5.6L8 16l2.4-5.6z"/></svg></span><span><b>Our values</b><small>The rules we hold ourselves to</small></span></a>
+          <a class="dd-item" href="our-company.html"><span class="chip fx fx-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 11.5h.01M12 11.5h.01M15 11.5h.01" stroke-width="2.6"/><path d="M10 20.5v-4h4v4"/></svg></span><span><b>Our company</b><small>Who we are, how we got here and how we are paid</small></span></a>
         </div>
       </div>
     </nav>
@@ -898,9 +928,9 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p class="eyebrow">Will the money last?</p>
         <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.08;margin-top:.8rem">The question behind every other question.</h2>
         <div class="pts">
-          <div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></div><div><b>How often the money lasts</b><span>The share of simulated futures in which the family's wealth reaches the planning age.</span></div></div>
-          <div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div><div><b>Sustainable yearly spending</b><span>What the family can spend each year, in today's money, and still keep its goals.</span></div></div>
-          <div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a13 13 0 0 1 0 16a13 13 0 0 1 0-16"/></svg></div><div><b>Pensions wherever they were earned</b><span>State pensions by country. A spouse in another country follows that country's pension rules.</span></div></div>
+          <div><div class="chip fx fx-prop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2.2"/><circle class="s" cx="12" cy="12" r="1.3"/></svg></div><div><b>How often the money lasts</b><span>The share of simulated futures in which the family's wealth reaches the planning age.</span></div></div>
+          <div><div class="chip fx fx-mc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle class="s" cx="15.5" cy="7" r="2.4"/><circle class="s" cx="9.5" cy="17" r="2.4"/></svg></div><div><b>Sustainable yearly spending</b><span>What the family can spend each year, in today's money, and still keep its goals.</span></div></div>
+          <div><div class="chip fx fx-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/><path d="M3.5 12h17"/><path d="M5.2 7.5h13.6M5.2 16.5h13.6" opacity=".55"/></svg></div><div><b>Pensions wherever they were earned</b><span>State pensions by country. A spouse in another country follows that country's pension rules.</span></div></div>
         </div>
       </div>
     </div>
@@ -927,15 +957,15 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <p class="eyebrow">Discretion</p>
         <h2>The family's affairs stay with the family, and with you.</h2>
         <div class="fo-dgrid">
-          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Encrypted in transit</b><span>Every connection to the platform is encrypted, from the first sign-in to the last report.</span></div>
-          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><b>Installed with you</b><span>Install it in-house and we hold no client data at all.</span></div>
-          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><b>Nothing personal leaves</b><span>Only tickers or ISINs, through a replaceable proxy, and FX rates. No names, amounts or account numbers.</span></div>
-          <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><b>AI on your terms</b><span>Off until you decide to switch it on.</span></div>
+          <div><span class="chip fx fx-mc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle class="s" cx="12" cy="15.5" r="1.5"/></svg></span><b>Encrypted in transit</b><span>Every connection to the platform is encrypted, from the first sign-in to the last report.</span></div>
+          <div><span class="chip fx fx-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4" y="4" width="16" height="7" rx="2"/><rect class="f" x="4" y="13" width="16" height="7" rx="2"/><circle class="s" cx="8" cy="7.5" r="1.3"/><circle class="s" cx="8" cy="16.5" r="1.3"/><path d="M12 7.5h4M12 16.5h4"/></svg></span><b>Installed with you</b><span>Install it in-house and we hold no client data at all.</span></div>
+          <div><span class="chip fx fx-pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="s" cx="12" cy="12" r="3"/></svg></span><b>Nothing personal leaves</b><span>Only tickers or ISINs, through a replaceable proxy, and FX rates. No names, amounts or account numbers.</span></div>
+          <div><span class="chip fx fx-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="8" cy="15" r="4.2"/><circle class="s" cx="8" cy="15" r="1.3"/><path d="M11 12l8.5-8.5M16 7l2.2 2.2M13.8 9.2l2 2"/></svg></span><b>AI on your terms</b><span>Off until you decide to switch it on.</span></div>
         </div>
       </div>
       <div class="fo-scope">
-        <article><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div><h3>What a plan covers today</h3><p>Each plan holds one household: up to two adults and their children, with every bank, currency and country they hold. A combined view across several households of one family, and trusts, foundations and holding companies, are on our roadmap.</p></article>
-        <article><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M14.5 20c0-2.2 1.3-3.6 3.2-3.6S21 17.8 21 20"/></svg></div><h3>Running a multi-family office?</h3><p>Each family is its own plan with its own report in your name. One family's figures never appear in another's.</p></article>
+        <article><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 11l8-6.5 8 6.5v9H4z"/><path d="M10 20v-5h4v5"/></svg></div><h3>What a plan covers today</h3><p>Each plan holds one household: up to two adults and their children, with every bank, currency and country they hold. A combined view across several households of one family, and trusts, foundations and holding companies, are on our roadmap.</p></article>
+        <article><div class="chip fx fx-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8.5" r="3.2"/><path class="f" d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6z"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.2 14.2c.3-.1.5-.1.8-.1 2.4 0 4 1.9 4 4.4V20h-3"/></svg></div><h3>Running a multi-family office?</h3><p>Each family is its own plan with its own report in your name. One family's figures never appear in another's.</p></article>
       </div>
     </div>
   </section>
@@ -947,9 +977,9 @@ a.aud:hover .more svg{transform:translateX(3px)}
         <h2>Explore other industries.</h2>
       </div>
       <div class="aud-grid three">
-        <a class="aud" href="private-banking.html"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V7z"/></svg></div><div><h3>Private banking</h3><p>Swiss pensions and tax down to the commune, data straight from your own systems, and lending inside the advice.</p><span class="more">Explore private banking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-        <a class="aud" href="asset-management.html"><div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12V4M12 12l7 3"/></svg></div><div><h3>Asset management</h3><p>Your strategies tested inside household plans, the engine stated plainly, and approved proposals staged with checks.</p><span class="more">Explore asset management<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-        <a class="aud" href="wealth-management.html"><div class="chip"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M14.5 20c0-2.2 1.3-3.6 3.2-3.6S21 17.8 21 20"/></svg></div><div><h3>Wealth management</h3><p>A first meeting that wins the mandate, files from every custodian, live verdicts and a report in your colours.</p><span class="more">Explore wealth management<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+        <a class="aud" href="private-banking.html"><div class="chip fx fx-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3.5 9.5L12 4l8.5 5.5z"/><path d="M5.8 11v6.5M9.9 11v6.5M14.1 11v6.5M18.2 11v6.5"/><path d="M3.5 20h17"/></svg></div><div><h3>Private banking</h3><p>Swiss pensions and tax down to the commune, data straight from your own systems, and lending inside the advice.</p><span class="more">Explore private banking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+        <a class="aud" href="asset-management.html"><div class="chip fx fx-pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10.5 5.2a7.6 7.6 0 1 0 8.3 8.3h-8.3z"/><path class="s" d="M13.2 3a7.8 7.8 0 0 1 7.8 7.8h-7.8z"/></svg></div><div><h3>Asset management</h3><p>Your strategies tested inside household plans, the engine stated plainly, and approved proposals staged with checks.</p><span class="more">Explore asset management<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+        <a class="aud" href="wealth-management.html"><div class="chip fx fx-prop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8.5" r="3.2"/><path class="f" d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6z"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.2 14.2c.3-.1.5-.1.8-.1 2.4 0 4 1.9 4 4.4V20h-3"/></svg></div><div><h3>Wealth management</h3><p>A first meeting that wins the mandate, files from every custodian, live verdicts and a report in your colours.</p><span class="more">Explore wealth management<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
       </div>
     </div>
   </section>
