@@ -218,7 +218,7 @@ section{padding-block:clamp(64px,9vw,120px)}
   background:radial-gradient(closest-side,var(--glow),transparent 72%);filter:blur(38px);z-index:0}
 .feature-text h3{font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.12}
 .feature-text .eyebrow{margin-bottom:.9rem}
-.feature-text p{color:var(--ink-soft);font-size:1.02rem;margin-top:1rem;max-width:34em}
+.feature-text p:not(.eyebrow){color:var(--ink-soft);font-size:1.02rem;margin-top:1rem;max-width:34em}
 @media(max-width:860px){.feature{grid-template-columns:1fr;gap:22px}.feature.rev .feature-media{order:0}}
 
 /* approach steps */
@@ -672,7 +672,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
   .fo-qlist{grid-template-columns:1fr}.fo-qlist li:nth-last-child(2){border-bottom:0}
   .fo-biz{grid-template-columns:1fr}
 }
-@media(max-width:760px){
+@media(max-width:900px){
   .fo-tl{height:auto;display:grid;gap:22px}
   .fo-axis,.fo-yr{display:none}
   .fo-lane{display:grid;gap:10px}
@@ -734,6 +734,85 @@ a.aud:hover .more svg{transform:translateX(3px)}
   if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>
+<style>
+/* Phone and tablet readability */
+@media(max-width:980px){.nav-row .btn{margin-left:auto}}
+@media(max-width:440px){.nav-row{gap:.55rem}.nav-row .wa-logo{font-size:1.15rem}.nav-row .btn{font-size:.8125rem;padding:.6em .9em}.nav-toggle{flex:none}}
+@media(max-width:340px){.nav-row .btn{display:none}}
+@media(max-width:980px){
+  .foot-meta{font-size:.9375rem;line-height:1.5}
+  .foot-meta a{display:inline-block;padding:9px 0}
+  .copyline{font-size:.875rem;line-height:1.6}
+  .copyline a{display:inline-block;padding:11px 0}
+  .crumb{font-size:.875rem}
+  .crumb a{display:inline-block;padding:11px 0}
+  .tc-doc a{padding:10px 0}
+  .nav-row .brand{padding-block:12px;margin-block:-12px}
+  .contact-card .mail a{display:inline-block;padding-block:8px}
+  .vl-body>p,.pv-doc p,.pv-doc li,.co-team-txt p,.co-tl p,.am-show p,.pb-swiss .txt>p,.pb-panel .txt p,.pb-biz p,.wm-biz p,.am-aud p{max-width:66ch}
+  .result-item{flex-direction:column;align-items:flex-start;gap:8px}
+  .grid-3>.card,.pb-biz>.card,.wm-biz>article,.am-aud>article{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start}
+  .grid-3>.card>.chip,.pb-biz>.card>.chip,.wm-biz>article>.chip,.am-aud>article>.chip{grid-column:1;grid-row:1/span 3;width:44px;height:44px;border-radius:12px;margin:0}
+  .grid-3>.card>.chip svg,.pb-biz>.card>.chip svg,.wm-biz>article>.chip svg,.am-aud>article>.chip svg{width:24px;height:24px}
+  .grid-3>.card>:not(.chip),.pb-biz>.card>:not(.chip),.wm-biz>article>:not(.chip),.am-aud>article>:not(.chip){grid-column:2}
+  .grid-3>.card>h3,.pb-biz>.card>h3,.wm-biz>article>h3,.am-aud>article>h3{margin-top:10px}
+}
+@media(min-width:561px) and (max-width:980px){
+  .foot-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+  .foot-row>div:first-child{grid-column:1/-1}
+  .hero-trust{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 28px}
+}
+@media(max-width:900px){
+  .vl-lists{grid-template-columns:1fr}
+  .co-paid .pts{justify-self:stretch;max-width:none}
+  .fo-last .fo-dots{order:2;width:100%;max-width:440px;margin-inline:auto}
+}
+@media(min-width:601px) and (max-width:900px){.fo-col:not(.out)>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:860px){.features{gap:72px}.feature .feature-text{order:-1}}
+@media(min-width:701px) and (max-width:980px){.wm-pain{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.wm-pain{grid-template-columns:1fr}}
+@media(max-width:620px){.tc-band{flex-direction:column;align-items:flex-start;justify-content:flex-start}}
+@media(max-width:600px){
+  .wm-pain article::after{display:none}
+  .wm-vs .row:not(.hd) .a,.wm-vs .row:not(.hd) .b{display:grid;grid-template-columns:18px 1fr;gap:6px 10px}
+  .wm-vs .row:not(.hd) .a::before,.wm-vs .row:not(.hd) .b::before{grid-column:1/-1;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--ink-soft)}
+  .wm-vs .row:not(.hd) .a::before{content:"By hand"}
+  .wm-vs .row:not(.hd) .b::before{content:"With Wealth Analyzer";color:var(--accent-ink)}
+  .am-step li,.am-checks small,.am-bridge span{font-size:.9375rem}
+  .pb-be .tx,.am-fan .t{font-size:19px}
+}
+@media(max-width:560px){
+  .grid-4>.card,.trust-item{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:start}
+  .grid-4>.card>.chip,.trust-item>.chip{grid-column:1;grid-row:1/span 3;width:40px;height:40px;border-radius:11px;margin:0}
+  .grid-4>.card>.chip svg,.trust-item>.chip svg{width:22px;height:22px}
+  .grid-4>.card>:not(.chip),.trust-item>:not(.chip){grid-column:2}
+  .grid-4>.card>h3,.trust-item>b{margin-top:8px}
+}
+@media(max-width:480px){
+  .aud{flex-direction:column;align-items:flex-start}
+  .aud .more{align-self:flex-start}
+  .co-facts>div{grid-template-columns:1fr;gap:10px;align-items:start}
+  .co-facts .big{text-align:left}
+  .co-facts>div .big .chip.fx{margin:0}
+}
+.co-facts .big .chip.fx{display:flex;margin:0 auto}
+.co-facts .big .chip.fx svg{width:28px;height:28px;stroke:#fff;margin:0;display:block}
+.co-mission h2{text-wrap:balance}
+.co-mission h2 .grad{white-space:nowrap}
+.pv-switch button{min-height:44px}
+@media(hover:none){
+  .pills .hpill{min-height:44px;font-size:.875rem}
+  .card:hover,.aud:hover,.co-talk a:hover,.wm-biz article:hover,.tc-doc:hover,.btn-primary:hover,.btn-ghost:hover,.btn-light:hover,.card:hover .chip.fx{transform:none}
+}
+/* Tap a screenshot to enlarge it */
+.zoom-ov{position:fixed;inset:0;z-index:2000;background:rgba(6,13,27,.95);display:none;flex-direction:column}
+.zoom-ov.open{display:flex}
+.zoom-ov .zb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;color:#EAF1FB;font:500 .9375rem Inter,sans-serif}
+.zoom-ov .zb button{min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:600 1rem Inter,sans-serif;padding:0 14px;cursor:pointer}
+.zoom-ov .zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center}
+.zoom-ov .zs img{display:block;flex:none;width:min(1200px,240vw);max-width:none;height:auto;margin:auto;border-radius:6px}
+@media(max-width:1024px){main img:not(.photo){cursor:zoom-in}}
+</style>
 </head>
 <body class="pg-fo">
 <header class="nav">
@@ -1004,7 +1083,7 @@ a.aud:hover .more svg{transform:translateX(3px)}
       </div>
       <div class="foot-meta" style="margin-top:12px">Planning software for private banks, wealth managers and family offices.</div>
     </div>
-    <div class="foot-meta">
+    <div class="foot-meta"><div style="text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:var(--on-navy-soft);font-weight:700;margin-bottom:4px">Explore</div>
       <a href="index.html#platform">Platform</a><br>
       <a href="index.html#showcase">Product</a><br>
       <a href="index.html#outcomes">Benefits</a><br>
@@ -1135,6 +1214,16 @@ a.aud:hover .more svg{transform:translateX(3px)}
   }
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
+</script>
+<script>
+(function(){var mq=window.matchMedia("(max-width:1024px)"),ov,last;
+function close(){ov.classList.remove("open");document.documentElement.style.overflow="";if(last)last.focus&&last.focus();}
+function open(img){if(!ov){ov=document.createElement("div");ov.className="zoom-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Enlarged image");
+ov.innerHTML='<div class="zb"><span>Swipe to see all of it</span><button type="button">Close</button></div><div class="zs"><img alt=""></div>';
+document.body.appendChild(ov);ov.querySelector("button").addEventListener("click",close);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("open"))close();});}
+last=img;var z=ov.querySelector(".zs img");z.src=img.currentSrc||img.src;z.alt=img.alt||"";ov.classList.add("open");document.documentElement.style.overflow="hidden";ov.querySelector(".zs").scrollLeft=0;ov.querySelector("button").focus();}
+document.addEventListener("click",function(e){var t=e.target;if(!mq.matches||!t||t.tagName!=="IMG"||!t.closest("main")||t.classList.contains("photo")||t.closest("a,button"))return;e.preventDefault();open(t);});})();
 </script>
 </body>
 </html>
